@@ -1,13 +1,12 @@
 -- Write your PostgreSQL query statement below
-WITH tem AS (
-SELECT 
-id,
-recordDate,
-temperature,
-LAG(recordDate) OVER (ORDER BY recordDate) AS prev_date,
-LAG(temperature) OVER (ORDER BY recordDate) AS previous_we
+
+WITH prev AS
+(
+SELECT id,temperature,recordDate,
+LAG(temperature) OVER(ORDER BY recordDate) as prev_tem,
+LAG(recordDate) OVER(ORDER BY recordDate) as prev_date
 FROM weather
 )
 SELECT id
-FROM tem
-WHERE temperature > previous_we AND recordDate - prev_date = 1;
+FROM prev
+WHERE temperature > prev_tem AND recordDate-prev_date = 1;
