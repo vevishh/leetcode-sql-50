@@ -1,4 +1,4 @@
 -- Write your PostgreSQL query statement below
-SELECT user_id, name, mail
+SELECT *
 FROM users
-WHERE mail ~ '^[a-zA-Z][a-zA-Z0-9_.-]*@leetcode\.com$';
+WHERE mail ~ '^[A-Za-z][A-Za-z0-9_.-]*@leetcode\.com$';
